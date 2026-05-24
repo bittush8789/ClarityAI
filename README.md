@@ -7,6 +7,10 @@
 [![Groq](https://img.shields.io/badge/Groq%20LPU-Ultra--Low%20Latency-orange.svg)](https://groq.com/)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-Local%20Models-yellow.svg)](https://huggingface.co/)
 
+<p align="center">
+  <img src="photo/image.png" alt="ClarityAI Platform Landing Page" width="100%" style="border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);" />
+</p>
+
 ClarityAI is an enterprise-grade, highly modular, and production-ready **Multimodal Cognitive Vision Platform**. The system enables users to upload digital visual media and extract an all-inclusive cognitive profile in real time. By combining local deep learning models (BLIP for image captioning, DETR for high-confidence object detection) with native OCR processes and advanced generative AI synthesis via the ultra-low latency Groq LPU API, ClarityAI transforms raw pixels into structured, human-like scene explanations and powers an interactive, context-aware chatbot interface for live visual Q&A.
 
 ---
