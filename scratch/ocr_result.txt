@@ -1,0 +1,97 @@
+MedCode AI
+Medical Coding Automation
+
+Dashboard
+AI-Powered Medical Coding Assistant
+
+Dr. John Doe
+Administrator
+
+Dashboard
+Upload Document
+All Reports
+ICD Codes
+Billing Summary
+Knowledge Base
+Analytics
+Settings
+
+128
+Total Reports
+↑ 12% from last month
+
+96
+Processed Reports
+↑ 18% from last month
+
+512
+ICD Codes Generated
+↑ 8% from last month
+
+$48,750
+Total Billing Value
+↑ 22% from last month
+
+Upload Medical Document
+Upload prescriptions, discharge summaries, lab reports, or any medical document
+
+Drag & drop your file here
+or
+Choose File
+
+Supported formats: PDF, PNG, JPG, JPEG (Max size: 20MB)
+
+Recent Activity
+View All
+
+Report #RPT-1287 processed
+ICD codes generated successfully
+2 min ago
+
+Report #RPT-1286 uploaded
+Document uploaded by Dr. John Doe
+15 min ago
+
+Report #RPT-1285 processed
+ICD codes generated successfully
+1 hour ago
+
+Report #RPT-1284 failed
+Unable to process document
+2 hours ago
+
+Report #RPT-1283 processed
+ICD codes generated successfully
+3 hours ago
+
+Recent Reports
+View All Reports
+
+Report ID	File Name	Uploaded On	Status	ICD Codes	Actions
+RPT-1287	Discharge_Summary_Jan.pdf	May 20, 2024	Processed	12	
+RPT-1286	Prescription_May.pdf	May 20, 2024	Processing	-	
+RPT-1285	Lab_Report_May.pdf	May 19, 2024	Processed	8	
+RPT-1284	XRay_Report_May.pdf	May 19, 2024	Failed	-	
+RPT-1283	Consultation_May.pdf	May 18, 2024	Processed	6	
+
+Showing 1 to 5 of 128 results < 1 2 ... 26 >
+
+Need Help?
+Check out our documentation
+View Docs
+
+Quick Actions
+Upload Document
+Upload new medical document
+
+Search ICD Codes
+Search and explore ICD codes
+
+View Analytics
+Check detailed analytics
+
+Billing Summary
+Generate billing summary
+
+ 2024 MedCode AI
+All rights reserved.

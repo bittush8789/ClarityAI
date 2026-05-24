@@ -1,0 +1,29 @@
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# Environment configurations containing secrets
+.env
+
+# Cache directories
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Uploads directory - contains local user-uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Diagnostic logs
+logs/
+*.log

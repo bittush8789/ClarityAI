@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClarityAI - Advanced Image Understanding Platform</title>
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation (Present inside dashboard views, hidden on landing) -->
+        <aside class="sidebar hidden" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <span class="logo-text">Clarity<span>AI</span></span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-view="dashboard" id="nav-dashboard">
+                    <i class="fa-solid fa-square-plus"></i>
+                    <span>New Upload</span>
+                </button>
+                <button class="menu-item" data-view="history" id="nav-history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Analysis History</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="profile-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <div class="profile-info">
+                        <span class="profile-name">Guest User</span>
+                        <span class="profile-status">Standard Mode</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content">
+            
+            <!-- Header Bar (Hidden on landing) -->
+            <header class="top-header hidden" id="top-header">
+                <div class="header-breadcrumb">
+                    <span class="breadcrumb-parent">ClarityAI</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <span class="breadcrumb-current" id="breadcrumb-title">Dashboard</span>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="theme-toggle" title="Light Theme Active">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <a href="https://console.groq.com" target="_blank" class="api-status-badge">
+                        <span class="status-dot green"></span>
+                        <span>Groq Core active</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- ================= VIEW 1: LANDING PAGE ================= -->
+            <section class="view-section active" id="view-landing">
+                <div class="landing-hero-container">
+                    <div class="landing-badge">
+                        <span class="badge-icon"><i class="fa-solid fa-rocket"></i></span>
+                        <span>Computer Vision + Generative AI platform</span>
+                    </div>
+                    
+                    <h1 class="landing-title">Decode the Visual World with <span class="gradient-text">ClarityAI</span></h1>
+                    
+                    <p class="landing-subtitle">
+                        Upload any image to generate detailed captions, identify objects with confidence, extract print text instantly, and engage in interactive, deep context chat conversations with your visuals.
+                    </p>
+                    
+                    <div class="landing-actions">
+                        <button class="btn btn-primary btn-lg" id="btn-enter-dashboard">
+                            <span>Get Started Instantly</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+
+                    <!-- Floating Interactive Visual Showcase -->
+                    <div class="landing-showcase">
+                        <div class="showcase-card shadow-lg">
+                            <div class="showcase-header">
+                                <div class="dots-container">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="showcase-url">clarityai.platform/dashboard</div>
+                            </div>
+                            <div class="showcase-body">
+                                <div class="mock-grid">
+                                    <div class="mock-image-col">
+                                        <div class="mock-image-wrapper">
+                                            <div class="image-placeholder-art">
+                                                <i class="fa-solid fa-images"></i>
+                                                <span>Drop Visuals Here</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-details-col">
+                                        <div class="skeleton-line title"></div>
+                                        <div class="skeleton-line long"></div>
+                                        <div class="skeleton-line medium"></div>
+                                        <div class="skeleton-line short"></div>
+                                        <div class="mock-tags">
+                                            <span class="mock-tag">Object Detection</span>
+                                            <span class="mock-tag">OCR Extract</span>
+                                            <span class="mock-tag">Scene reasoning</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 2: UPLOAD DASHBOARD ================= -->
+            <section class="view-section hidden" id="view-dashboard">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2 class="section-title">Upload Image</h2>
+                        <p class="section-subtitle">Drop your PNG, JPG, or WEBP file here to initialize full cognitive pipeline analysis.</p>
+                    </div>
+
+                    <div class="upload-card">
+                        <!-- Dropzone Area -->
+                        <div class="dropzone" id="dropzone">
+                            <input type="file" id="file-input" accept="image/png, image/jpeg, image/webp" class="hidden-input">
+                            <div class="dropzone-content">
+                                <div class="dropzone-icon">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <h3 class="dropzone-text-primary">Drag and drop your image here</h3>
+                                <p class="dropzone-text-secondary">or click to browse local files</p>
+                                <span class="dropzone-limits">PNG, JPG, or WEBP (Max 10MB)</span>
+                            </div>
+                        </div>
+
+                        <!-- Preview Area (Hidden by default) -->
+                        <div class="preview-container hidden" id="preview-container">
+                            <div class="preview-card">
+                                <div class="preview-image-wrapper">
+                                    <img src="" alt="Upload Preview" id="preview-img">
+                                </div>
+                                <div class="preview-metadata">
+                                    <div class="meta-row">
+                                        <span class="meta-label">File Name:</span>
+                                        <span class="meta-value" id="preview-filename">-</span>
+                                    </div>
+                                    <div class="meta-row">
+                                        <span class="meta-label">File Size:</span>
+                                        <span class="meta-value" id="preview-filesize">-</span>
+                                    </div>
+                                    <div class="meta-actions">
+                                        <button class="btn btn-outline" id="btn-cancel-preview"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                                        <button class="btn btn-primary" id="btn-start-analysis"><i class="fa-solid fa-bolt"></i> Start AI Analysis</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 3: AI ANALYSIS PAGE ================= -->
+            <section class="view-section hidden" id="view-analysis">
+                <div class="section-container full-height">
+                    
+                    <!-- Main Grid Layout (Shown when analysis is initiated/complete) -->
+                    <div class="analysis-grid hidden" id="analysis-grid">
+                        
+                        <!-- Left Panel: Original Image View -->
+                        <div class="analysis-image-panel">
+                            <div class="panel-header">
+                                <h3>Analyzed Visual</h3>
+                                <button class="btn-icon-label" id="btn-toggle-objects" title="Toggle object bounding box overlays">
+                                    <i class="fa-solid fa-tags"></i> <span>List Objects</span>
+                                </button>
+                            </div>
+                            <div class="panel-body image-box" style="position: relative;">
+                                <img src="" alt="Analyzed Visual" id="analysis-main-img">
+                                <canvas id="analysis-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;"></canvas>
+                                <div class="object-overlay-list hidden" id="object-overlay-list">
+                                    <!-- Dynamic elements overlayed here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Caption Box below image -->
+                            <div class="caption-card-container">
+                                <div class="caption-header">
+                                    <span class="caption-badge">Short Caption</span>
+                                </div>
+                                <p class="caption-text-short" id="analysis-caption-short">-</p>
+                                
+                                <div class="caption-header mt-3">
+                                    <span class="caption-badge bg-purple">Detailed Caption</span>
+                                </div>
+                                <p class="caption-text-detailed" id="analysis-caption-detailed">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Multi-tab Results & Chat Interface -->
+                        <div class="analysis-details-panel" style="position: relative; min-height: 480px; display: flex; flex-direction: column;">
+                            
+                            <!-- Loading Skeletons State (Shown inside the panel during processing) -->
+                            <div class="analysis-loading-state" id="analysis-loading-state" style="padding: 40px 24px; margin: auto; display: flex; align-items: center; justify-content: center; text-align: center; width: 100%;">
+                                <div class="loading-wrapper">
+                                    <div class="loader-spinner" style="font-size: 3rem; color: var(--color-primary); margin-bottom: 20px; display: inline-block;">
+                                        <i class="fa-solid fa-wand-magic-sparkles fa-spin"></i>
+                                    </div>
+                                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;">AI Engine Processing Visual...</h3>
+                                    <p style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 24px; max-width: 400px; line-height: 1.5;">
+                                        Analyzing objects, extracting text, generating captions, and synthesizing comprehensive scene explanations.
+                                    </p>
+                                    
+                                    <!-- Custom step ticks -->
+                                    <div class="loading-steps" style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: 300px; margin: 0 auto;">
+                                        <div class="step-tick active" id="step-caption" style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Captioning pipeline queued</div>
+                                        <div class="step-tick" id="step-objects" style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted);"><i class="fa-solid fa-circle-minus"></i> Object detection waiting</div>
+                                        <div class="step-tick" id="step-ocr" style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted);"><i class="fa-solid fa-circle-minus"></i> OCR text extraction waiting</div>
+                                        <div class="step-tick" id="step-groq" style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted);"><i class="fa-solid fa-circle-minus"></i> Groq scene reasoning waiting</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabs container (Hidden during loading, shown when complete) -->
+                            <div class="analysis-tabs-container hidden" id="analysis-tabs-container" style="display: flex; flex-direction: column; flex-grow: 1;">
+                                <!-- Tab Select Headers -->
+                                <div class="details-tab-header">
+                                    <button class="tab-btn active" data-tab="tab-overview">
+                                        <i class="fa-solid fa-eye"></i> Overview
+                                    </button>
+                                    <button class="tab-btn" data-tab="tab-ocr">
+                                        <i class="fa-solid fa-file-lines"></i> Extracted Text
+                                    </button>
+                                    <button class="tab-btn" data-tab="tab-objects">
+                                        <i class="fa-solid fa-cubes"></i> Objects
+                                    </button>
+                                    <button class="tab-btn" data-tab="tab-chat">
+                                        <i class="fa-solid fa-comments"></i> Chat with Image
+                                    </button>
+                                </div>
+
+                                <!-- Tab Bodies -->
+                                <div class="details-tab-content" style="flex-grow: 1; overflow-y: auto;">
+                                    
+                                    <!-- Tab 1: Overview (Generative scene explanation) -->
+                                    <div class="tab-pane active" id="tab-overview">
+                                        <div class="explanation-container">
+                                            <div class="explanation-badge">
+                                                <i class="fa-solid fa-robot"></i> Generative AI Scene Breakdown
+                                            </div>
+                                            <div class="markdown-body" id="analysis-explanation-body">
+                                                <!-- Rich explanatory paragraphs go here -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tab 2: OCR Extracted Text -->
+                                    <div class="tab-pane" id="tab-ocr">
+                                        <div class="ocr-container">
+                                            <div class="ocr-actions">
+                                                <span>Text Characters Identified</span>
+                                                <button class="btn btn-sm btn-outline" id="btn-copy-ocr"><i class="fa-solid fa-copy"></i> Copy Text</button>
+                                            </div>
+                                            <pre class="ocr-pre" id="analysis-ocr-body">-</pre>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tab 3: Detected Objects Grid -->
+                                    <div class="tab-pane" id="tab-objects">
+                                        <div class="objects-container">
+                                            <p class="section-subtitle mb-4">Prominent objects identified by local DETR Vision pipeline models.</p>
+                                            <div class="objects-grid" id="analysis-objects-grid">
+                                                <!-- Dynamic object pills -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tab 4: Chat Interface -->
+                                    <div class="tab-pane chat-pane" id="tab-chat">
+                                        <div class="chat-container">
+                                            <!-- Messages log -->
+                                            <div class="chat-history-log" id="chat-history-log">
+                                                <div class="chat-message assistant">
+                                                    <div class="chat-msg-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                                    <div class="chat-msg-bubble">
+                                                        Hello! I have fully processed your image and analyzed its contents, text, and objects. You can ask me any custom questions about this scene now. What would you like to know?
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Interactive typing block -->
+                                            <form class="chat-typing-form" id="chat-typing-form">
+                                                <input type="text" id="chat-input" placeholder="Ask a question about this image..." required>
+                                                <button type="submit" class="btn btn-primary" id="btn-chat-send" title="Send Question">
+                                                    <i class="fa-solid fa-paper-plane"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 4: HISTORY PAGE ================= -->
+            <section class="view-section hidden" id="view-history">
+                <div class="section-container">
+                    <div class="section-header flex-header">
+                        <div>
+                            <h2 class="section-title">Analysis History</h2>
+                            <p class="section-subtitle">Reload and review previous image analyses and chat logs instantly.</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm" id="btn-refresh-history">
+                            <i class="fa-solid fa-rotate"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- History grid -->
+                    <div class="history-grid" id="history-grid">
+                        <!-- Dynamic card elements -->
+                    </div>
+
+                    <!-- Paginated control bar -->
+                    <div class="pagination-container" id="history-pagination">
+                        <button class="btn btn-outline btn-sm" id="btn-page-prev"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                        <span class="pagination-info" id="pagination-info-text">Page 1 of 1</span>
+                        <button class="btn btn-outline btn-sm" id="btn-page-next">Next <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    
+    <!-- Script Declarations -->
+    <script src="js/api.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
